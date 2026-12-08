@@ -1,0 +1,317 @@
+/*
+ * Kids Home styles. Laid out for a 1920x1080 stage, which is what webOS web
+ * apps render at. Written for the Chromium 68 engine in webOS 5: no flexbox
+ * "gap", aspect-ratio, clamp(), inset or :focus-visible.
+ */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #7ec8ff;
+  font-family: "LG Smart UI", "Museo Sans", "Nunito", "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1d2b4f;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button { font-family: inherit; }
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Scenery ---------- */
+.sky {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, #6ec1ff 0%, #a9dcff 55%, #d9f1ff 100%);
+}
+
+.sun {
+  position: absolute;
+  right: 230px;
+  top: 40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6a8 0%, #ffd84d 60%, #ffc21a 100%);
+  box-shadow: 0 0 80px 20px rgba(255, 216, 77, 0.55);
+}
+
+.cloud {
+  position: absolute;
+  width: 260px;
+  height: 80px;
+  border-radius: 80px;
+  background: #fff;
+  opacity: 0.9;
+  animation: drift 60s linear infinite;
+}
+.cloud:before, .cloud:after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.cloud:before { width: 120px; height: 120px; left: 40px; top: -55px; }
+.cloud:after { width: 90px; height: 90px; left: 130px; top: -35px; }
+.c1 { top: 90px; left: -300px; }
+.c2 { top: 190px; left: -300px; transform: scale(0.7); animation-duration: 85s; animation-delay: -40s; }
+.c3 { top: 60px; left: -300px; transform: scale(0.55); animation-duration: 110s; animation-delay: -75s; }
+
+@keyframes drift {
+  from { margin-left: 0; }
+  to { margin-left: 2600px; }
+}
+
+.hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1920px;
+  height: 260px;
+}
+
+/* ---------- Shelves and tiles ---------- */
+#home {
+  position: absolute;
+  left: 0;
+  top: 70px;
+  width: 1920px;
+}
+
+.shelf {
+  margin: 0 0 20px 0;
+  padding: 0 114px;
+}
+
+.shelf-label {
+  margin: 0 0 18px 10px;
+  font-size: 40px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(29, 43, 79, 0.25);
+  display: flex;
+  align-items: center;
+}
+
+.label-icon {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  margin-right: 14px;
+}
+.label-icon svg { width: 100%; height: 100%; display: block; }
+
+.tiles {
+  display: flex;
+  align-items: flex-start;
+  height: 370px;
+  padding-top: 50px;
+}
+
+.tile {
+  position: relative;
+  flex: 0 0 auto;
+  width: 300px;
+  height: 300px;
+  margin-right: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 56px;
+  background: #999;
+  color: #fff;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 14px 0 rgba(29, 43, 79, 0.18), 0 18px 30px rgba(29, 43, 79, 0.2);
+  transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+}
+.tile:last-child { margin-right: 0; }
+
+.tile .art {
+  position: absolute;
+  left: 60px;
+  top: 30px;
+  width: 180px;
+  height: 180px;
+}
+.tile .art svg, .tile .art img { width: 100%; height: 100%; display: block; }
+.tile .art img { object-fit: contain; border-radius: 24px; }
+
+.tile .name {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 24px;
+  font-size: 34px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tile.focused {
+  transform: translateY(-14px) scale(1.1);
+  box-shadow: 0 0 0 12px #fff, 0 0 0 22px #ffd84d, 0 30px 50px rgba(29, 43, 79, 0.35);
+  z-index: 2;
+}
+.tile.focused .art { animation: wiggle 1.4s ease-in-out infinite; }
+
+.tile.pressed { transform: translateY(-4px) scale(0.96); }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-6deg) scale(1.05); }
+  75% { transform: rotate(6deg) scale(1.05); }
+}
+
+.tile.bump { animation: bump 260ms ease-out; }
+@keyframes bump {
+  0%, 100% { margin-left: 0; }
+  30% { margin-left: -14px; }
+  65% { margin-left: 10px; }
+}
+
+/* ---------- Grown-ups button (small, top right, deliberately plain) ---------- */
+.parent-button {
+  position: absolute;
+  right: 40px;
+  top: 30px;
+  width: 72px;
+  height: 72px;
+  padding: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(29, 43, 79, 0.25);
+  outline: none;
+  cursor: pointer;
+}
+.parent-button span, .parent-button svg { display: block; width: 100%; height: 100%; }
+.parent-button.focused {
+  background: rgba(29, 43, 79, 0.6);
+  box-shadow: 0 0 0 6px #fff;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 70px;
+  width: 1100px;
+  margin-left: -550px;
+  padding: 26px 40px;
+  border-radius: 40px;
+  background: rgba(29, 43, 79, 0.88);
+  color: #fff;
+  font-size: 34px;
+  font-weight: 700;
+  text-align: center;
+  z-index: 50;
+}
+.toast small { display: block; margin-top: 8px; font-size: 24px; font-weight: 400; opacity: 0.8; }
+
+/* ---------- Game layer ---------- */
+.game-layer {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px;
+  height: 1080px;
+  background: #000;
+  z-index: 40;
+}
+.game-layer iframe {
+  width: 1920px;
+  height: 1080px;
+  border: 0;
+  display: block;
+}
+
+/* ---------- Grown-ups overlays ---------- */
+.overlay {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px;
+  height: 1080px;
+  background: rgba(15, 22, 44, 0.75);
+  z-index: 60;
+}
+
+.panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: #fff;
+  border-radius: 36px;
+  padding: 44px 56px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+.panel h2 { margin: 0 0 8px 0; font-size: 44px; }
+.panel .hint { margin: 0 0 26px 0; font-size: 26px; color: #56607a; }
+
+.pin-panel { width: 620px; height: 880px; margin: -440px 0 0 -310px; text-align: center; }
+.pin-dots { margin: 10px 0 30px 0; height: 40px; }
+.pin-dots i {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  margin: 0 12px;
+  border-radius: 50%;
+  border: 4px solid #1d2b4f;
+}
+.pin-dots i.filled { background: #1d2b4f; }
+.pin-dots.shake { animation: bump 300ms ease-out 2; }
+
+.pin-pad { width: 456px; margin: 0 auto; }
+.pin-key {
+  float: left;
+  width: 136px;
+  height: 116px;
+  margin: 0 8px 16px 8px;
+  border: 0;
+  border-radius: 24px;
+  background: #eef2fa;
+  font-size: 46px;
+  font-weight: 800;
+  color: #1d2b4f;
+  outline: none;
+  cursor: pointer;
+}
+.pin-key.small { font-size: 28px; }
+.pin-key.focused { background: #1d2b4f; color: #fff; }
+
+.settings-panel { width: 1000px; height: 900px; margin: -450px 0 0 -500px; }
+.settings-list { height: 690px; overflow: hidden; }
+.setting {
+  display: block;
+  width: 100%;
+  height: 76px;
+  margin: 0 0 10px 0;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 20px;
+  background: #eef2fa;
+  color: #1d2b4f;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+}
+.setting .state { float: right; font-weight: 800; }
+.setting .state.on { color: #1d9e55; }
+.setting .state.off { color: #c0392b; }
+.setting.section { background: none; height: 44px; margin-top: 12px; padding: 0 4px; font-size: 22px; color: #56607a; text-transform: uppercase; letter-spacing: 2px; cursor: default; }
+.setting.focused { background: #1d2b4f; color: #fff; }
+.setting.focused .state { color: #ffd84d; }

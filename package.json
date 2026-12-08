@@ -1,0 +1,27 @@
+{
+  "name": "kids-home",
+  "version": "0.1.0",
+  "description": "Kid-safe home screen for LG webOS TVs",
+  "scripts": {
+    "lint": "eslint kids-home",
+    "icons": "node scripts/make-icons.js",
+    "package": "ares-package kids-home -o dist",
+    "tv:install": "ares-install --device tv dist/com.family.kidshome_0.1.0_all.ipk",
+    "tv:launch": "ares-launch --device tv com.family.kidshome",
+    "tv:apps": "ares-launch --device tv --running",
+    "tv:debug": "ares-inspect --device tv --app com.family.kidshome --open"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bhanright/TVEXP.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bhanright/TVEXP/issues"
+  },
+  "homepage": "https://github.com/bhanright/TVEXP#readme",
+  "devDependencies": {
+    "@webos-tools/cli": "^3.2.6",
+    "eslint": "^9.39.5"
+  },
+  "private": true
+}

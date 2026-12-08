@@ -1,0 +1,14 @@
+{
+  "id": "com.family.kidshome",
+  "version": "0.1.0",
+  "vendor": "Family",
+  "type": "web",
+  "main": "index.html",
+  "title": "Kids Home",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#7ec8ff",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "requiredMemory": 200
+}

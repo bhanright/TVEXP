@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>Kids Home</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="stage">
+    <div class="sky">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+      <div class="sun"></div>
+      <svg class="hills" viewBox="0 0 1920 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 140 Q 300 40 640 130 T 1280 120 T 1920 110 V260 H0 Z" fill="#8edc6a"/>
+        <path d="M0 200 Q 400 120 860 190 T 1920 170 V260 H0 Z" fill="#6cc44f"/>
+      </svg>
+    </div>
+
+    <main id="home">
+      <section class="shelf" id="shelf-watch">
+        <h2 class="shelf-label"><span class="label-icon" data-icon="tv"></span>Watch &amp; Listen</h2>
+        <div class="tiles" id="tiles-watch"></div>
+      </section>
+      <section class="shelf" id="shelf-games">
+        <h2 class="shelf-label"><span class="label-icon" data-icon="star"></span>Games</h2>
+        <div class="tiles" id="tiles-games"></div>
+      </section>
+    </main>
+
+    <button id="parent-button" class="parent-button" aria-label="Grown-ups">
+      <span data-icon="lock"></span>
+    </button>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Full-screen game frame -->
+    <div id="game-layer" class="game-layer hidden">
+      <iframe id="game-frame" title="Game" allow="autoplay"></iframe>
+    </div>
+
+    <!-- Grown-ups: PIN gate -->
+    <div id="pin-layer" class="overlay hidden">
+      <div class="panel pin-panel">
+        <h2>Grown-ups only</h2>
+        <p class="hint" id="pin-hint">Enter your PIN</p>
+        <div class="pin-dots" id="pin-dots"><i></i><i></i><i></i><i></i></div>
+        <div class="pin-pad" id="pin-pad"></div>
+      </div>
+    </div>
+
+    <!-- Grown-ups: settings -->
+    <div id="settings-layer" class="overlay hidden">
+      <div class="panel settings-panel">
+        <h2>Kids Home settings</h2>
+        <p class="hint">Choose which tiles the kids see. Changes save automatically.</p>
+        <div class="settings-list" id="settings-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/luna.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
